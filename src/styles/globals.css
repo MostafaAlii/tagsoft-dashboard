@@ -1,0 +1,32 @@
+@import '@fontsource-variable/cairo';
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --color-brand: #2A3FD1;
+  --color-brand-soft: #8A97FF;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F6F7FB;
+  --color-ink: #101322;
+  --color-muted: #6B7280;
+  --color-line: #E5E7EB;
+  --radius-card: 14px;
+  --font-sans: "Cairo Variable", "Cairo", system-ui, sans-serif;
+}
+
+.dark {
+  --color-surface: #0B0E17;
+  --color-surface-2: #11151F;
+  --color-ink: #E8EAF2;
+  --color-muted: #9AA3B2;
+  --color-line: #1F2430;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+  body {
+    background-color: var(--color-surface-2);
+    color: var(--color-ink);
+  }
+}

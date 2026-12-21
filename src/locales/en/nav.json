@@ -1,0 +1,13 @@
+{
+  "appName": "TagSoft",
+  "nav.dashboard": "Dashboard",
+  "nav.sales": "Sales & Purchases",
+  "nav.invoices": "Invoices",
+  "nav.salesList": "Sales List",
+  "nav.returns": "Sales Returns",
+  "nav.inventory": "Inventory",
+  "nav.stock": "Items & Stock",
+  "nav.transfers": "Stock Transfers",
+  "nav.collections": "Collections & Ratings",
+  "nav.admin": "Administration"
+}

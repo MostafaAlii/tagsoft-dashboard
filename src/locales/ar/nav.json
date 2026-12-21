@@ -1,0 +1,13 @@
+{
+  "appName": "تاج سوفت",
+  "nav.dashboard": "لوحة التحكم",
+  "nav.sales": "المبيعات والمشتريات",
+  "nav.invoices": "الفواتير",
+  "nav.salesList": "قائمة المبيعات",
+  "nav.returns": "مرتجعات المبيعات",
+  "nav.inventory": "المخزون",
+  "nav.stock": "الأصناف والمخزون",
+  "nav.transfers": "تحويلات المخزون",
+  "nav.collections": "التحصيلات والتقييم",
+  "nav.admin": "الإدارة"
+}
