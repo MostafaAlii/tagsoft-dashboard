@@ -1,5 +1,6 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useLayoutEffect,
@@ -11,7 +12,7 @@ import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { cn } from '@/shared/lib/cn'
 
-type DropdownContextValue = { id: string; depth: number }
+type DropdownContextValue = { id: string; depth: number; close: () => void }
 
 const DropdownContext = createContext<DropdownContextValue | null>(null)
 
@@ -41,18 +42,44 @@ export function Dropdown({
   const [open, setOpen] = useState(false)
   const [pos, setPos] = useState<{ top: number; left?: number; right?: number; width?: number } | null>(null)
 
-  useLayoutEffect(() => {
-    if (!open) return
+  const place = useCallback(() => {
     const el = wrapRef.current
     if (!el) return
+
     const r = el.getBoundingClientRect()
+    const isRtl = getComputedStyle(el).direction === 'rtl'
     const width = matchTriggerWidth ? r.width : undefined
-    setPos(
-      align === 'end'
-        ? { top: r.bottom + 8, right: window.innerWidth - r.right, width }
-        : { top: r.bottom + 8, left: r.left, width },
-    )
-  }, [open, align, matchTriggerWidth])
+    const panelWidth = width ?? 320
+    const top = r.bottom + 8
+    const alignToRight = align === 'start' ? isRtl : !isRtl
+
+    if (alignToRight) {
+      const right = Math.max(
+        8,
+        Math.min(window.innerWidth - r.right, window.innerWidth - panelWidth - 8),
+      )
+      setPos({ top, right, width })
+    } else {
+      const left = Math.max(8, Math.min(r.left, window.innerWidth - panelWidth - 8))
+      setPos({ top, left, width })
+    }
+  }, [align, matchTriggerWidth])
+
+  useLayoutEffect(() => {
+    if (open) place()
+  }, [open, place])
+
+  useEffect(() => {
+    if (!open) return
+
+    const observer = new MutationObserver(() => place())
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['dir', 'lang', 'class'],
+    })
+
+    return () => observer.disconnect()
+  }, [open, place])
 
   useEffect(() => {
     if (!open) return
@@ -138,7 +165,9 @@ export function Dropdown({
                 panelClassName,
               )}
             >
-              <DropdownContext.Provider value={{ id: idRef.current, depth }}>
+              <DropdownContext.Provider
+                value={{ id: idRef.current, depth, close: () => setOpen(false) }}
+              >
                 {children}
                 {footer ? <div className="border-t border-line">{footer}</div> : null}
               </DropdownContext.Provider>
@@ -158,16 +187,23 @@ export function DropdownLabel({ children }: { children: ReactNode }) {
 export function DropdownItem({
   children,
   onClick,
+  keepOpen = false,
   className,
 }: {
   children: ReactNode
   onClick?: () => void
+  keepOpen?: boolean
   className?: string
 }) {
+  const context = useContext(DropdownContext)
+
   return (
     <button
       type="button"
-      onClick={onClick}
+      onClick={() => {
+        onClick?.()
+        if (!keepOpen) context?.close()
+      }}
       className={cn(
         'flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-start text-sm text-muted transition hover:bg-surface-2 hover:text-ink',
         className,

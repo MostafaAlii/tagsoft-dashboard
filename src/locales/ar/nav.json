@@ -19,5 +19,9 @@
   "user.logout": "تسجيل الخروج",
   "pro.title": "خطة Pro",
   "pro.usage": "{{percent}}% من الشهر مستخدم",
-  "pro.upgrade": "ترقية"
+  "pro.upgrade": "ترقية",
+  "notifications": {
+    "title": "الاشعارات",
+    "viewAll": "عرض كل الاشعارات"
+  }
 }

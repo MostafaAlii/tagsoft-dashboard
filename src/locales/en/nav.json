@@ -19,5 +19,9 @@
   "user.logout": "Sign out",
   "pro.title": "Pro plan",
   "pro.usage": "{{percent}}% of the month used",
-  "pro.upgrade": "Upgrade"
+  "pro.upgrade": "Upgrade",
+  "notifications": {
+    "title": "Notifications",
+    "viewAll": "View all notifications"
+  }
 }

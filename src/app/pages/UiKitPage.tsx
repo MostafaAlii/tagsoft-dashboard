@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from 'react'
 import { Bell, Mail, Plus, Search } from 'lucide-react'
+import { Accordion } from '@/shared/components/ui/Accordion/Accordion'
 import { Alert } from '@/shared/components/ui/Alert/Alert'
+import { Breadcrumbs } from '@/shared/components/ui/Breadcrumbs/Breadcrumbs'
 import { Button } from '@/shared/components/ui/Button/Button'
 import {
   Dropdown,
@@ -19,6 +21,7 @@ import { Switch } from '@/shared/components/ui/Form/inputs/Switch'
 import { Modal } from '@/shared/components/ui/Modal/Modal'
 import { Pagination } from '@/shared/components/ui/Pagination/Pagination'
 import { Spinner } from '@/shared/components/ui/Spinner/Spinner'
+import { Tabs } from '@/shared/components/ui/Tabs/Tabs'
 import { ToastProvider, useToast } from '@/shared/components/ui/Toast/Toast'
 
 const tagOptions = [
@@ -173,6 +176,87 @@ function ChoicesSection() {
   )
 }
 
+function NavigationSection() {
+  const [line, setLine] = useState('overview')
+  const [pills, setPills] = useState('day')
+  const [enclosed, setEnclosed] = useState('all')
+
+  return (
+    <Section title="Breadcrumbs و Tabs">
+      <div className="space-y-6">
+        <Breadcrumbs
+          items={[
+            { label: 'Workspace', to: '/' },
+            { label: 'المبيعات', to: '/sales' },
+            { label: 'الفواتير' },
+          ]}
+        />
+
+        <Tabs
+          variant="line"
+          value={line}
+          onChange={setLine}
+          items={[
+            { value: 'overview', label: 'نظرة عامة' },
+            { value: 'invoices', label: 'فواتير', badge: 12 },
+            { value: 'returns', label: 'مرتجعات' },
+          ]}
+        />
+
+        <Tabs
+          variant="pills"
+          value={pills}
+          onChange={setPills}
+          items={[
+            { value: 'day', label: 'اليوم' },
+            { value: 'week', label: 'الأسبوع' },
+            { value: 'month', label: 'الشهر' },
+          ]}
+        />
+
+        <Tabs
+          variant="enclosed"
+          value={enclosed}
+          onChange={setEnclosed}
+          items={[
+            { value: 'all', label: 'الكل' },
+            { value: 'unread', label: 'غير مقروء', badge: 3 },
+            { value: 'archived', label: 'مؤرشف' },
+          ]}
+        />
+      </div>
+    </Section>
+  )
+}
+
+function AccordionSection() {
+  return (
+    <Section title="Accordion">
+      <div className="grid gap-5 md:grid-cols-2">
+        <Accordion
+          variant="separated"
+          items={[
+            { value: 'a', title: 'إعدادات الفاتورة', content: 'هنا تفاصيل إعدادات الفاتورة.' },
+            { value: 'b', title: 'إعدادات المخزون', content: 'هنا تفاصيل إعدادات المخزون.' },
+            { value: 'c', title: 'إعدادات الصلاحيات', content: 'هنا تفاصيل الصلاحيات.' },
+          ]}
+        />
+
+        <Accordion
+          variant="joined"
+          type="multiple"
+          defaultOpen={['a']}
+          items={[
+            { value: 'a', title: 'سياسة الاسترجاع', content: 'مدة الاسترجاع ١٤ يوم من تاريخ الفاتورة.' },
+            { value: 'b', title: 'سياسة الشحن', content: 'الشحن مجانى فوق ١٠٠٠ جنيه.' },
+            { value: 'c', title: 'الضمان', content: 'ضمان سنة على الأجهزة.' },
+          ]}
+        />
+      </div>
+    </Section>
+  )
+}
+
 function OverlaysSection() {
   const { toast } = useToast()
   const [open, setOpen] = useState(false)
@@ -192,7 +276,7 @@ function OverlaysSection() {
           <DropdownItem>فاتورة جديدة</DropdownItem>
           <DropdownItem>مرتجع بانتظار المراجعة</DropdownItem>
           <DropdownSeparator />
-          <Dropdown trigger={({ toggle }) => <DropdownItem onClick={toggle}>تصفية</DropdownItem>}>
+          <Dropdown trigger={({ toggle }) => <DropdownItem onClick={toggle} keepOpen>تصفية</DropdownItem>}>
             <DropdownItem>اليوم</DropdownItem>
             <DropdownItem>هذا الأسبوع</DropdownItem>
             <DropdownItem>هذا الشهر</DropdownItem>
@@ -309,6 +393,8 @@ export default function UiKitPage() {
         <ButtonsSection />
         <FieldsSection />
         <ChoicesSection />
+        <NavigationSection />
+        <AccordionSection />
         <OverlaysSection />
         <AlertsSection />
         <PaginationSection />
