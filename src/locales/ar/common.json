@@ -2,5 +2,9 @@
     "appName":"تاغ سوفت",
     "dashboard":"لوحة التحكم",
     "hello":"مرحبا {{name}}",
-    "switchLang":"English"
+    "switchLang":"English",
+    "close": "إغلاق",
+    "dismiss": "إغلاق",
+    "loading": "جارٍ التحميل",
+    "next": "التالى", "back": "السابق", "finish": "إنهاء"
 }

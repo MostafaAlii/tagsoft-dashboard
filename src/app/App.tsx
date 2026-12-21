@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
 import { DashboardLayout } from '@/layouts/DashboardLayout'
+import UiKitPage from '@/app/pages/UiKitPage'
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
             </div>
           }
         />
+        <Route path="ui-kit" element={<UiKitPage />} />
         <Route path="*" element={<p className="p-6 text-muted">قيد الإنشاء</p>} />
       </Route>
     </Routes>

@@ -2,5 +2,9 @@
     "appName":"TagSoft",
     "dashboard":"Dashboard",
     "hello":"welcome {{name}}",
-    "switchLang":"العربية"
+    "switchLang":"العربية",
+    "close": "Close",
+    "dismiss": "Dismiss",
+    "loading": "Loading",
+    "next": "Next", "back": "Back", "finish": "Finish"
 }

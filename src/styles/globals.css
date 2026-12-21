@@ -19,6 +19,8 @@
   --color-ink: #E8EAF2;
   --color-muted: #9AA3B2;
   --color-line: #1F2430;
+  --color-brand: #6478FF;
+  --color-brand-soft: #2A3FD1;
 }
 
 @layer base {
