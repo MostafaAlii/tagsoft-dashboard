@@ -8,7 +8,14 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export type NavChild = { labelKey: string; path: string; dot?: string };
+export type NavChild = {
+  labelKey: string;
+  path?: string;
+  icon?: LucideIcon;
+  badge?: number;
+  dot?: string;
+  children?: NavChild[];
+};
 
 export type NavItem = {
   labelKey: string;
