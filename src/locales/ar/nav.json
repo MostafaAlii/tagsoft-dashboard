@@ -1,5 +1,8 @@
 {
   "appName": "تاج سوفت",
+  "search": "بحث سريع",
+  "sections.operations": "العمليات",
+  "sections.system": "النظام",
   "nav.dashboard": "لوحة التحكم",
   "nav.sales": "المبيعات والمشتريات",
   "nav.invoices": "الفواتير",
@@ -9,5 +12,12 @@
   "nav.stock": "الأصناف والمخزون",
   "nav.transfers": "تحويلات المخزون",
   "nav.collections": "التحصيلات والتقييم",
-  "nav.admin": "الإدارة"
+  "nav.users": "المستخدمون",
+  "nav.settings": "الإعدادات",
+  "user.profile": "الملف الشخصي",
+  "user.settings": "إعدادات الحساب",
+  "user.logout": "تسجيل الخروج",
+  "pro.title": "خطة Pro",
+  "pro.usage": "{{percent}}% من الشهر مستخدم",
+  "pro.upgrade": "ترقية"
 }
