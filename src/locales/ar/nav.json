@@ -23,5 +23,10 @@
   "notifications": {
     "title": "الاشعارات",
     "viewAll": "عرض كل الاشعارات"
+  },
+  "footer": {
+    "privacy": "الخصوصية",
+    "terms": "الشروط",
+    "support": "الدعم"
   }
 }

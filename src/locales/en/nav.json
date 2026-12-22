@@ -23,5 +23,10 @@
   "notifications": {
     "title": "Notifications",
     "viewAll": "View all notifications"
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "support": "Support"
   }
 }

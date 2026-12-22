@@ -44,7 +44,8 @@ import { Spinner } from '@/shared/components/ui/Spinner/Spinner'
 import { StatusBadge } from '@/shared/components/ui/StatusBadge/StatusBadge'
 import { Tabs } from '@/shared/components/ui/Tabs/Tabs'
 import { Widget } from '@/shared/components/ui/Widget/Widget'
-import { ToastProvider, useToast } from '@/shared/components/ui/Toast/Toast'
+//import { ToastProvider, useToast } from '@/shared/components/ui/Toast/Toast'
+import { toast } from '@/shared/lib/toast'
 import Tooltip from '@/shared/components/ui/Tooltip/Tooltip'
 
 const tagOptions = [
@@ -585,7 +586,7 @@ function TooltipSection() {
 }
 
 function OverlaysSection() {
-  const { toast } = useToast()
+  //const { toast } = useToast()
   const [open, setOpen] = useState(false)
 
   return (
@@ -835,7 +836,7 @@ function WizardSection() {
 
 export default function UiKitPage() {
   return (
-    <ToastProvider>
+    //<ToastProvider>
       <div className="mx-auto max-w-5xl space-y-5">
         <h1 className="text-lg font-semibold text-ink">مكتبة المكوّنات</h1>
         <ButtonsSection />
@@ -861,6 +862,6 @@ export default function UiKitPage() {
         <PaginationSection />
         <WizardSection />
       </div>
-    </ToastProvider>
+    //</ToastProvider>
   )
 }

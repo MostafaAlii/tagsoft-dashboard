@@ -9,9 +9,9 @@ export function Footer() {
         © {new Date().getFullYear()} {t('appName')} — v0.1.0
       </span>
       <div className="flex items-center gap-4">
-        <button type="button" className="hover:text-ink">الخصوصية</button>
-        <button type="button" className="hover:text-ink">الشروط</button>
-        <button type="button" className="hover:text-ink">الدعم</button>
+        <button type="button" className="hover:text-ink">{t('footer.privacy')}</button>
+        <button type="button" className="hover:text-ink">{t('footer.terms')}</button>
+        <button type="button" className="hover:text-ink">{t('footer.support')}</button>
       </div>
     </footer>
   )

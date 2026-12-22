@@ -1,10 +1,25 @@
 {
-    "appName":"TagSoft",
-    "dashboard":"Dashboard",
-    "hello":"welcome {{name}}",
-    "switchLang":"العربية",
-    "close": "Close",
-    "dismiss": "Dismiss",
-    "loading": "Loading",
-    "next": "Next", "back": "Back", "finish": "Finish"
+  "appName": "TagSoft",
+  "dashboard": "Dashboard",
+  "hello": "welcome {{name}}",
+  "switchLang": "العربية",
+  "close": "Close",
+  "dismiss": "Dismiss",
+  "loading": "Loading",
+  "next": "Next",
+  "back": "Back",
+  "finish": "Finish",
+  "notFound": {
+    "title": "Page not found",
+    "description": "This link doesn't match any page, or the page was removed. Head back to the dashboard.",
+    "back": "Dashboard",
+    "prev": "Go back",
+    "tagline": "Purchases, sales, inventory"
+  },
+  "error": {
+    "title": "Something broke",
+    "description": "The page crashed. Try again, and tell me if it keeps happening.",
+    "retry": "Try again",
+    "home": "Go home"
+  }
 }
