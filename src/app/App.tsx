@@ -1,21 +1,33 @@
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { DashboardLayout } from '@/layouts/DashboardLayout'
-import UiKitPage from '@/app/pages/UiKitPage'
+import { Spinner } from '@/shared/components/ui/Spinner/Spinner'
+
+const UiKitPage = lazy(() => import('@/app/pages/UiKitPage'))
+
+// fallback بسيط للـ lazy loading
+function PageLoader() {
+  return (
+    <div className="grid min-h-40 place-items-center">
+      <Spinner size="lg" />
+    </div>
+  )
+}
 
 export default function App() {
   return (
     <Routes>
       <Route element={<DashboardLayout />}>
+        <Route index element={<div>لوحة التحكم</div>} />
         <Route
-          index
+          path="ui-kit"
           element={
-            <div className="rounded-[28px] border border-line bg-surface/70 p-6 text-muted backdrop-blur-xl">
-              لوحة التحكم
-            </div>
+            <Suspense fallback={<PageLoader />}>
+              <UiKitPage />
+            </Suspense>
           }
         />
-        <Route path="ui-kit" element={<UiKitPage />} />
-        <Route path="*" element={<p className="p-6 text-muted">قيد الإنشاء</p>} />
+        <Route path="*" element={<p>قيد الإنشاء</p>} />
       </Route>
     </Routes>
   )
