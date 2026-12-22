@@ -6,6 +6,7 @@ import { NotFoundPage } from '@/app/pages/NotFoundPage'
 import { DashboardLayout } from '@/layouts/DashboardLayout'
 import { Spinner } from '@/shared/components/ui/Spinner/Spinner'
 import { TablesPage } from '@/app/pages/TablesPage'
+import { TreeViewPage } from '@/app/pages/TreeViewPage'
 
 const UiKitPage = lazy(() => import('@/app/pages/UiKitPage'))
 
@@ -34,6 +35,7 @@ export default function App() {
             }
           />
           <Route path="tables" element={<TablesPage />} />
+          <Route path="tree-view" element={<TreeViewPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
