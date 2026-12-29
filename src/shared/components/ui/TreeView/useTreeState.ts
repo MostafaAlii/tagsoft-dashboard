@@ -18,11 +18,13 @@ export type TreeIndexEntry = {
   ancestorIds: string[];
 };
 
+/** عقدة ليها أولاد؟ (أولاد محمّلة فعلاً أو meta.hasChildren للتحميل الكسول) */
 export function nodeHasChildren(node: TreeNode): boolean {
   if ((node.children?.length ?? 0) > 0) return true;
   return node.meta?.hasChildren === true;
 }
 
+/** كل الـ ids اللي تحت العقدة (الأولاد وأولادهم). */
 export function collectDescendantIds(node: TreeNode): string[] {
   const out: string[] = [];
   const walk = (list: TreeNode[]) => {
@@ -35,6 +37,7 @@ export function collectDescendantIds(node: TreeNode): string[] {
   return out;
 }
 
+/** خريطة id -> (العقدة، الأب، العمق، الأسلاف) عشان البحث والتحديد والـ DnD. */
 export function buildIndex(nodes: TreeNode[]): Map<string, TreeIndexEntry> {
   const index = new Map<string, TreeIndexEntry>();
   const walk = (
@@ -53,6 +56,7 @@ export function buildIndex(nodes: TreeNode[]): Map<string, TreeIndexEntry> {
   return index;
 }
 
+/** نتائج البحث: ids المطابقة + الأسلاف اللي لازم يفضلوا ظاهرين + الأسلاف اللي لازم يتفتحوا. */
 export function collectSearchMatches(nodes: TreeNode[], query: string) {
   const keep = new Set<string>();
   const expand = new Set<string>();
@@ -86,6 +90,12 @@ export type ComputedSelection = {
   indeterminateIds: string[];
 };
 
+/**
+ * بيحسب حالة كل علَم مرة واحدة:
+ * - العقدة المتحددة بتنزل بالتحميل لكل أولادها (cascade down).
+ * - الأب بيتحدد لو كل أولاده المتاحين متحددين (aggregation up)، وبيبقى indeterminate لو جزء منهم.
+ * - العقدة disabled مش بتتحدد ومابتتحسبش في جمع الأب.
+ */
 export function computeSelection(
   tree: TreeNode[],
   own: Set<string>,
@@ -176,7 +186,7 @@ export function computeSelection(
 }
 
 /* ------------------------------------------------------------------ */
-/* localStorage */
+/* localStorage (نفس أسلوب DataTablePro: بيتحمل أي JSON بايظ بهدوء)     */
 /* ------------------------------------------------------------------ */
 
 type PersistedTree = { expanded?: string[]; selected?: string[] };
@@ -208,7 +218,7 @@ function writePersistedTree(key: string | undefined, value: PersistedTree) {
   try {
     window.localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // 
+    // لو التخزين مقفول، بنكمل عادي
   }
 }
 
@@ -273,6 +283,8 @@ export function useTreeState({
     () => (selectedControlled ? new Set(selectedIds) : internalSelected),
     [selectedControlled, selectedIds, internalSelected],
   );
+
+  // الأولاد اللي اتجابت من loadChildren بتتحقن في الشجرة عشان التسطيح يشتغل عليها
   const tree = useMemo(() => {
     if (loadedChildren.size === 0) return data;
     const inject = (nodes: TreeNode[]): TreeNode[] =>
@@ -401,10 +413,12 @@ export function useTreeState({
       const current = selection.state.get(id) ?? "unchecked";
       const descendants = collectDescendantIds(entry.node);
       if (current === "checked") {
+        // شيل العقدة وكل اللي تحتها، وشيل الأسلاف كمان عشان يبقوا indeterminate بدل متحددين
         next.delete(id);
         for (const childId of descendants) next.delete(childId);
         for (const ancestorId of entry.ancestorIds) next.delete(ancestorId);
       } else {
+        // ثبّت كل اللي تحت العقدة كتحديد صريح، عشان فك واحد منهم ميفكش الباقي
         next.add(id);
         for (const childId of descendants) {
           const child = index.get(childId)?.node;

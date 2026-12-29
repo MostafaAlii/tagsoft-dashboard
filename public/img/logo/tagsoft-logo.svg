@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="620" viewBox="0 0 1800 620">
+<defs>
+  <linearGradient id="pine" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#1B5A4D"/><stop offset="1" stop-color="#082C29"/>
+  </linearGradient>
+  <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#E18B5B"/><stop offset="1" stop-color="#A94F2D"/>
+  </linearGradient>
+</defs>
+<!-- Ribbon-inspired geometric T symbol -->
+<g transform="translate(90 78)">
+  <path d="M20 92 C78 18 156 0 278 0 H560 C532 75 461 125 359 125 H20 Z" fill="url(#pine)"/>
+  <path d="M278 128 H410 C373 185 331 235 280 294 L176 420 C142 460 94 490 20 510 L20 318 C20 249 55 192 112 155 C151 130 207 128 278 128Z" fill="url(#pine)"/>
+  <path d="M285 190 C329 145 379 125 446 125 H520 C493 190 451 225 392 225 H317 C284 225 255 246 234 276 L115 448 C137 363 191 267 285 190Z" fill="url(#copper)"/>
+  <path d="M317 225 H392 C451 225 493 190 520 125 C512 207 464 274 390 290 L235 324 C197 333 168 360 145 399 L20 510 C48 416 113 332 196 270 C233 242 272 225 317 225Z" fill="url(#copper)" opacity=".98"/>
+</g>
+<path d="M760 86 V534" stroke="#123B35" stroke-width="5"/>
+<g fill="#123B35">
+  <text x="850" y="285" font-family="Manrope, Arial, sans-serif" font-size="170" font-weight="750" letter-spacing="-5">Tagsoft</text>
+  <text x="850" y="440" font-family="IBM Plex Sans Arabic, Noto Sans Arabic, sans-serif" font-size="116" font-weight="650">تاج سوفت</text>
+</g>
+</svg>
