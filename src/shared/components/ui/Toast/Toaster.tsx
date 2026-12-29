@@ -12,7 +12,7 @@ export function Toaster() {
       dir={i18n.dir() === 'rtl' ? 'rtl' : 'ltr'}
       toastOptions={{
         classNames: {
-          toast: 'rounded-2xl border border-line bg-surface text-ink shadow-[0_18px_40px_rgba(16,19,34,0.18)]',
+          toast: 'rounded-2xl border border-line bg-surface text-ink shadow-[0_18px_40px_rgba(37,40,37,0.18)]',
           title: 'text-sm font-semibold',
           description: 'text-xs text-muted',
           closeButton: 'bg-surface border border-line text-muted',

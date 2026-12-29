@@ -327,7 +327,7 @@ function Segmented<T extends string>({
           className={cn(
             "cursor-pointer rounded-lg px-3 py-1.5 text-[12.5px] font-semibold transition-colors",
             value === option.id
-              ? "bg-brand text-white"
+              ? "bg-brand-solid text-white"
               : "text-muted hover:bg-surface-2 hover:text-ink",
           )}
         >

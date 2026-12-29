@@ -32,7 +32,7 @@ export function ScrollToTop({ threshold = 400, className }: ScrollToTopProps) {
           whileTap={{ scale: 0.95 }}
           transition={{ duration: 0.18, ease: 'easeOut' }}
           className={cn(
-            'fixed bottom-6 end-6 z-[90] grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-brand/5 text-brand shadow-[0_10px_30px_rgba(16,19,34,0.18)] backdrop-blur-xl transition-colors hover:bg-brand hover:text-white',
+            'fixed bottom-6 end-6 z-[90] grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-brand/5 text-brand shadow-[0_10px_30px_rgba(16,19,34,0.18)] backdrop-blur-xl transition-colors hover:bg-brand-solid hover:text-white',
             className,
           )}
         >

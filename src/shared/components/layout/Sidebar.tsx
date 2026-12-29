@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { ChevronDown, Crown, PanelLeft, Search, type LucideIcon } from 'lucide-react'
 import { appConfig } from '@/core/config/app'
 import { navSections } from '@/core/config/nav'
+import { Logo } from '@/shared/components/ui/Logo'
 import { cn } from '@/shared/lib/cn'
 
 type NavNode = {
@@ -101,7 +102,7 @@ function SubTree({ nodes, parentKey, depth, variant, openKeys, onToggle, onNavig
             >
               <span
                 className="size-1.5 shrink-0 rounded-full"
-                style={{ background: node.dot ?? '#94A3B8' }}
+                style={{ background: node.dot ?? 'var(--color-brand-soft)' }}
               />
               <span className="truncate">{t(node.labelKey)}</span>
             </NavLink>
@@ -121,7 +122,7 @@ function SubTree({ nodes, parentKey, depth, variant, openKeys, onToggle, onNavig
             >
               <span
                 className="size-1.5 shrink-0 rounded-full"
-                style={{ background: node.dot ?? '#94A3B8' }}
+                style={{ background: node.dot ?? 'var(--color-brand-soft)' }}
               />
               <span className="flex-1 truncate text-start">{t(node.labelKey)}</span>
               <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }}>
@@ -259,30 +260,38 @@ export function Sidebar() {
         ref={asideRef}
         animate={{ width: collapsed ? 76 : 264 }}
         transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-        className="sticky top-4 z-40 my-4 ms-4 flex h-[calc(100vh-2rem)] shrink-0 flex-col rounded-[28px] border border-line bg-surface/70 p-3 shadow-[0_8px_30px_rgba(16,19,34,0.08)] backdrop-blur-xl"
+        className="sticky top-4 z-40 my-4 ms-4 flex h-[calc(100vh-2rem)] shrink-0 flex-col rounded-[28px] border border-line bg-surface/70 p-3 shadow-[0_8px_30px_rgba(37,40,37,0.10)] backdrop-blur-xl"
       >
-        <div className={cn('flex items-center gap-2 px-1', collapsed && 'flex-col gap-1')}>
-          <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand text-sm font-bold text-white">
-            {t('appName').charAt(0)}
-          </div>
+        <div className={cn('flex items-center gap-1 px-1', collapsed && 'flex-col gap-1')}>
           <AnimatePresence initial={false}>
-            {!collapsed && (
-              <motion.span
-                key="brand"
+            {collapsed ? (
+              <motion.div
+                key="logo-mark"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.15 }}
+                className="grid w-full place-items-center"
+              >
+                <Logo variant="mark" size="sm" />
+              </motion.div>
+            ) : (
+              <motion.div
+                key="logo-lockup"
                 initial={{ opacity: 0, x: 8 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 8 }}
                 transition={{ duration: 0.15 }}
-                className="flex-1 truncate text-sm font-semibold"
+                className="min-w-0 flex-1"
               >
-                {t('appName')}
-              </motion.span>
+                <Logo variant="lockup" size="sm" />
+              </motion.div>
             )}
           </AnimatePresence>
           <button
             type="button"
             onClick={() => setCollapsed((c) => !c)}
-            className="cursor-pointer rounded-lg p-1.5 text-muted hover:bg-surface-2 hover:text-ink"
+            className="shrink-0 cursor-pointer rounded-lg p-1.5 text-muted hover:bg-surface-2 hover:text-ink"
             aria-label="collapse sidebar"
           >
             <PanelLeft className="size-4" />
@@ -469,16 +478,16 @@ export function Sidebar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.18 }}
-              className="mt-3 rounded-2xl border border-line bg-brand/5 p-3"
+              className="mt-3 rounded-2xl border border-accent/25 bg-accent/5 p-3"
             >
               <div className="flex items-center gap-2 text-xs font-semibold">
-                <Crown className="size-4 text-brand" />
+                <Crown className="size-4 text-accent" />
                 {t('pro.title')}
               </div>
               <p className="mt-1 text-[11px] text-muted">{t('pro.usage', { percent: 72 })}</p>
               <button
                 type="button"
-                className="mt-2 w-full cursor-pointer rounded-lg bg-brand py-1.5 text-xs font-semibold text-white"
+                className="mt-2 w-full cursor-pointer rounded-lg bg-brand-solid py-1.5 text-xs font-semibold text-white"
               >
                 {t('pro.upgrade')}
               </button>
@@ -535,7 +544,7 @@ export function Sidebar() {
                 left: popover.left,
                 right: popover.right,
               }}
-              className="z-[120] max-h-[70vh] w-60 overflow-y-auto rounded-2xl border border-line bg-surface/95 p-1.5 shadow-[0_18px_40px_rgba(16,19,34,0.18)] backdrop-blur-xl"
+              className="z-[120] max-h-[70vh] w-60 overflow-y-auto rounded-2xl border border-line bg-surface/95 p-1.5 shadow-[0_18px_40px_rgba(37,40,37,0.18)] backdrop-blur-xl"
             >
               <p className="px-2 pb-1 pt-0.5 text-[11px] font-semibold text-muted">
                 {t(openMenu.labelKey)}

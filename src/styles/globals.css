@@ -1,26 +1,79 @@
 @import '@fontsource-variable/cairo';
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Tagsoft identity, taken from the logo's own gradients:
+  pine #1B5A4D -> #082C29 · clay #E18B5B -> #A94F2D
+  Surfaces and ink stay on the brand sheet: Soft Limestone #E8E0D2,
+  Muted Sage #929581, Carbon #252825.
+*/
 @theme {
-  --color-brand: #2A3FD1;
-  --color-brand-soft: #8A97FF;
+  /* logo pine: text, icons, thin accents (8:1 on white) */
+  --color-brand: #1B5A4D;
+  /* pine fill: solid backgrounds that carry white text */
+  --color-brand-solid: #1B5A4D;
+  /* deep pine: large grounds that stay dark in both themes (404 band) */
+  --color-brand-deep: #1B5A4D;
+  /* pine-sage: soft chips, avatar tints, quiet dots */
+  --color-brand-soft: #8FA79B;
+  /* logo clay: secondary accents, graphics only (3.7:1 on white) */
+  --color-accent: #C2704A;
+
   --color-surface: #FFFFFF;
-  --color-surface-2: #F6F7FB;
-  --color-ink: #101322;
-  --color-muted: #6B7280;
-  --color-line: #E5E7EB;
+  --color-surface-2: #F7F3EA;
+  --color-ink: #252825;
+  --color-muted: #5F665F;
+  --color-line: #E3DBCB;
   --radius-card: 14px;
   --font-sans: "Cairo Variable", "Cairo", system-ui, sans-serif;
 }
 
 .dark {
-  --color-surface: #0B0E17;
-  --color-surface-2: #11151F;
-  --color-ink: #E8EAF2;
-  --color-muted: #9AA3B2;
-  --color-line: #1F2430;
-  --color-brand: #6478FF;
-  --color-brand-soft: #2A3FD1;
+  --color-surface: #0F1513;
+  --color-surface-2: #151D19;
+  --color-ink: #E8E0D2;
+  --color-muted: #9AA396;
+  --color-line: #27312C;
+  --color-brand: #7FC0AC;
+  --color-brand-solid: #2A7A67;
+  --color-brand-deep: #1A4F46;
+  --color-brand-soft: #4E6A60;
+  --color-accent: #D89B78;
+}
+
+/*
+  Logo artwork colours. The mark keeps the exact gradients of
+  public/img/logo/tagsoft-symbol.svg; only the stops change per theme so the
+  pine half stays legible on a dark surface. Swap these to recolour the mark
+  everywhere without touching the component.
+*/
+:root {
+  --logo-pine-a: #1B5A4D;
+  --logo-pine-b: #082C29;
+  --logo-copper-a: #E18B5B;
+  --logo-copper-b: #A94F2D;
+  --logo-wordmark: #123B35;
+  --logo-divider: #123B35;
+}
+
+.dark {
+  --logo-pine-a: #7FC0AC;
+  --logo-pine-b: #3D9179;
+  --logo-copper-a: #E18B5B;
+  --logo-copper-b: #C2603A;
+  --logo-wordmark: #E8E0D2;
+  --logo-divider: #3A463F;
+}
+
+/* The same mark on a pine ground (the 404 band): light pine, light wordmark. */
+.logo-on-dark {
+  --logo-pine-a: #B9D6C7;
+  --logo-pine-b: #8FBCA8;
+  --logo-copper-a: #F2BFA0;
+  --logo-copper-b: #E09B72;
+  --logo-wordmark: #F3EDE1;
+  --logo-divider: #F3EDE155;
 }
 
 @layer base {

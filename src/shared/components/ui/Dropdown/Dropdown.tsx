@@ -161,7 +161,7 @@ export function Dropdown({
                 zIndex: 130 + depth * 10,
               }}
               className={cn(
-                'w-80 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_18px_40px_rgba(16,19,34,0.18)]',
+                'w-80 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_18px_40px_rgba(37,40,37,0.18)]',
                 panelClassName,
               )}
             >

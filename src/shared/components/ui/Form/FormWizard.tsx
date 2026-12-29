@@ -60,7 +60,7 @@ export function FormWizard({
               <span
                 className={cn(
                   'grid size-7 shrink-0 place-items-center rounded-full border text-[12px] font-semibold',
-                  done && 'border-brand bg-brand text-white',
+                  done && 'border-brand-solid bg-brand-solid text-white',
                   current && 'border-brand text-brand',
                   !done && !current && 'border-line text-muted',
                 )}

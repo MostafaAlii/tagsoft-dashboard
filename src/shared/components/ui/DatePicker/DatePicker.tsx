@@ -185,7 +185,7 @@ function Calendar({
                 disabled ? 'cursor-not-allowed text-muted opacity-40' : 'text-ink hover:bg-surface-2',
                 outside ? 'text-muted opacity-60' : '',
                 inRange ? 'bg-brand/10 text-ink hover:bg-brand/15' : '',
-                isStart || isEnd ? 'bg-brand font-semibold text-white hover:bg-brand' : '',
+                isStart || isEnd ? 'bg-brand-solid font-semibold text-white hover:bg-brand-solid' : '',
                 iso === todayISO && !isStart && !isEnd ? 'ring-1 ring-brand/40' : '',
               ].join(' ')}
             >

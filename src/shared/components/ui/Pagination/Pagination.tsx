@@ -118,7 +118,7 @@ export function Pagination({
             className={cn(
               buttonBase,
               item === page
-                ? 'border-brand bg-brand text-white'
+                ? 'border-brand-solid bg-brand-solid text-white'
                 : 'border-line text-muted hover:bg-surface-2 hover:text-ink',
             )}
           >

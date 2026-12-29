@@ -349,7 +349,7 @@ export function TreeRow({
               onChange={onSelect}
               className={cn(
                 "size-4 cursor-pointer appearance-none rounded-[4px] border bg-surface transition-colors",
-                "border-line checked:border-brand checked:bg-brand",
+                "border-line checked:border-brand-solid checked:bg-brand-solid",
                 "[&:indeterminate]:border-brand [&:indeterminate]:bg-brand/25",
                 disabled && "cursor-not-allowed opacity-60",
               )}

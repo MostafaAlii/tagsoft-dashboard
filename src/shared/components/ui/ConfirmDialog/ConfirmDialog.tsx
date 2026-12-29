@@ -52,7 +52,7 @@ export default function ConfirmDialog({
   const confirmClass =
     variant === 'danger'
       ? 'bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500/40'
-      : 'bg-brand text-white hover:bg-brand/90 focus-visible:ring-brand/40';
+      : 'bg-brand-solid text-white hover:bg-brand-solid/90 focus-visible:ring-brand/40';
 
   return createPortal(
     <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">

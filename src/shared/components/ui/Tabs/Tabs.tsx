@@ -81,7 +81,7 @@ export function Tabs({ items, value, onChange, variant = 'line', className }: Ta
               className={cn(
                 'cursor-pointer px-3 py-2 text-sm transition',
                 index > 0 && 'border-s border-line',
-                active ? 'bg-brand text-white' : 'bg-surface text-muted hover:bg-surface-2 hover:text-ink',
+                active ? 'bg-brand-solid text-white' : 'bg-surface text-muted hover:bg-surface-2 hover:text-ink',
               )}
             >
               {label(item)}

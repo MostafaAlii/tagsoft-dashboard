@@ -136,7 +136,7 @@ export function MultiSelect({
                 <span
                   className={cn(
                     'grid size-4 shrink-0 place-items-center rounded border',
-                    active ? 'border-brand bg-brand text-white' : 'border-line',
+                    active ? 'border-brand-solid bg-brand-solid text-white' : 'border-line',
                   )}
                 >
                   {active ? <span className="text-[10px] leading-none">✓</span> : null}

@@ -1,40 +1,18 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight, LayoutDashboard } from 'lucide-react'
-import { Avatar } from '@/shared/components/ui/Avatar/Avatar'
 import { Button } from '@/shared/components/ui/Button/Button'
+import { Logo } from '@/shared/components/ui/Logo'
 
-type NotFoundPageProps = {
-  logoSrc?: string
-}
-
-export function NotFoundPage({ logoSrc }: NotFoundPageProps) {
+export function NotFoundPage() {
   const { t } = useTranslation('common')
   const navigate = useNavigate()
-  const appName = t('appName')
-
-  const lockup = (tone: 'light' | 'dark') => (
-    <div className="absolute inset-x-0 top-[46.5%] flex -translate-y-1/2 items-center justify-center gap-2.5">
-      <span className="rounded-full bg-white p-0.5 shadow-[0_6px_16px_rgba(16,19,34,0.16)]">
-        <Avatar src={logoSrc} name={appName} size="sm" />
-      </span>
-      <span
-        className={
-          tone === 'light'
-            ? 'text-[15px] font-bold text-white'
-            : 'text-[15px] font-bold text-ink'
-        }
-      >
-        {appName}
-      </span>
-    </div>
-  )
 
   return (
     <div className="relative flex min-h-[70vh] items-end justify-center overflow-hidden rounded-[28px] border border-line bg-surface px-4 pb-6 pt-24">
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[54%] overflow-hidden bg-brand [clip-path:polygon(0_0,100%_0,100%_72%,0_100%)] rtl:[clip-path:polygon(0_0,100%_0,100%_100%,0_72%)]"
+        className="absolute inset-x-0 top-0 h-[54%] overflow-hidden bg-brand-deep [clip-path:polygon(0_0,100%_0,100%_72%,0_100%)] rtl:[clip-path:polygon(0_0,100%_0,100%_100%,0_72%)]"
       >
         <span className="absolute inset-0 opacity-50 [background-image:radial-gradient(rgba(255,255,255,0.22)_1px,transparent_1px)] [background-size:22px_22px]" />
         <span className="absolute top-[6%] start-[6%] select-none text-[96px] font-extrabold leading-none tracking-[-4px] text-white/10 sm:text-[150px] sm:tracking-[-5px]">
@@ -43,21 +21,15 @@ export function NotFoundPage({ logoSrc }: NotFoundPageProps) {
         <span className="absolute -top-[60px] end-[-50px] size-[200px] rotate-45 rounded-[40px] bg-white/10" />
       </div>
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 [clip-path:polygon(0_0,100%_0,100%_39%,0_54%)] rtl:[clip-path:polygon(0_0,100%_0,100%_54%,0_39%)]"
-      >
-        {lockup('light')}
+      {/* The logo sits on the diagonal seam, on its own plate so the wordmark
+          stays readable against both the pine band and the page surface. */}
+      <div className="pointer-events-none absolute inset-x-0 top-[46.5%] flex -translate-y-1/2 items-center justify-center">
+        <span className="rounded-2xl border border-line/70 bg-surface/95 px-4 py-2.5 shadow-[0_10px_30px_rgba(37,40,37,0.16)]">
+          <Logo variant="lockup" size="md" />
+        </span>
       </div>
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 [clip-path:polygon(0_54%,100%_39%,100%_100%,0_100%)] rtl:[clip-path:polygon(0_39%,100%_54%,100%_100%,0_100%)]"
-      >
-        {lockup('dark')}
-      </div>
-
-      <div className="relative z-10 w-full max-w-[520px] rounded-3xl border border-line bg-surface p-6 text-center shadow-[0_24px_50px_rgba(16,19,34,0.10)]">
+      <div className="relative z-10 w-full max-w-[520px] rounded-3xl border border-line bg-surface p-6 text-center shadow-[0_24px_50px_rgba(37,40,37,0.12)]">
         <p className="text-[44px] font-extrabold leading-none tracking-[-1px] text-brand">404</p>
 
         <h1 className="mt-2.5 text-[17px] font-bold text-ink">{t('notFound.title')}</h1>
